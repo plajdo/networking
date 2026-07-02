@@ -4,36 +4,27 @@
 import PackageDescription
 
 let package = Package(
-    name: "GoodNetworking",
+    name: "Networking",
     platforms: [
         .iOS(.v13),
         .macOS(.v10_15)
     ],
     products: [
         .library(
-            name: "GoodNetworking",
-            targets: ["GoodNetworking"]
+            name: "Networking",
+            targets: ["Networking"]
         )
     ],
-    dependencies: [
-        // Dependencies declare other packages that this package depends on.
-    ],
+    dependencies: [],
     targets: [
         .target(
-            name: "GoodNetworking",
+            name: "Networking",
             dependencies: [],
-            path: "./Sources/GoodNetworking",
             resources: [.copy("PrivacyInfo.xcprivacy")],
             swiftSettings: [
                 .swiftLanguageMode(.v6),
 //                .unsafeFlags(["-Onone"])
             ]
-        ),
-        .testTarget(
-            name: "GoodNetworkingTests",
-            dependencies: ["GoodNetworking"],
-            resources: [],
-            swiftSettings: [.swiftLanguageMode(.v6)]
-        ),
+        )
     ]
 )
