@@ -9,7 +9,7 @@ import Foundation
 
 // MARK: - Network error
 
-/// Top level error, which can occur in all networking operations in GoodNetworking.
+/// Top level error, which can occur in all networking operations in Networking.
 /// 
 /// All underlying errors are fall into three categories, which are represented
 /// by respective enum cases into local errors, remote errors and coding errors.

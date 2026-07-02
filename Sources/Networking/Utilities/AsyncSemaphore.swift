@@ -1,6 +1,6 @@
 //
 //  AsyncSemaphore.swift
-//  GoodReactor
+//  Networking
 //
 //  Created by Filip Šašala on 26/08/2024.
 //

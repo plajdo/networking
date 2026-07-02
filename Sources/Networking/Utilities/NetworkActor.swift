@@ -14,7 +14,7 @@ import Foundation
     // MARK: - Static
     
     public static let shared: NetworkActor = NetworkActor()
-    public static let queue: DispatchQueue = DispatchQueue(label: "goodnetworking.queue")
+    public static let queue: DispatchQueue = DispatchQueue(label: "networking.queue")
     
     private static let executor: NetworkActorExecutor = NetworkActorExecutor()
     
