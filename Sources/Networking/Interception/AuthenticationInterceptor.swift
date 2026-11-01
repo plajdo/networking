@@ -25,9 +25,9 @@ public final class AuthenticationInterceptor<AuthenticatorType: Authenticator>: 
         await lock.wait()
         defer { lock.signal() }
 
-        if let credential = await authenticator.getCredential() {
+        if var credential = await authenticator.getCredential() {
             if let refreshableCredential = credential as? RefreshableCredential, refreshableCredential.requiresRefresh {
-                try await refresh(credential: credential)
+                credential = try await refresh(credential: credential)
             }
             try await authenticator.apply(credential: credential, to: &urlRequest)
         }
@@ -68,17 +68,15 @@ public final class AuthenticationInterceptor<AuthenticatorType: Authenticator>: 
         return .retry
     }
 
-    private func refresh(credential: AuthenticatorType.Credential) async throws(NetworkError) {
-        // Current credential must be expired at this point
-        // and is safe to clear
-        await authenticator.storeCredential(nil)
-
-        // Refresh the expired credential and store new credential
+    @discardableResult
+    private func refresh(credential: AuthenticatorType.Credential) async throws(NetworkError) -> AuthenticatorType.Credential {
+        // Keep the current credential until refresh succeeds and replaces it.
         // Let user handle remote errors (eg. HTTP 403) before throwing
         // (eg. kick user from session, or automatically log out).
         do {
             let newCredential = try await authenticator.refresh(credential: credential)
             await authenticator.storeCredential(newCredential)
+            return newCredential
         } catch let error {
             if case .remote(let httpError) = error {
                 await authenticator.refresh(didFailDueToError: httpError)
